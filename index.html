@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carboidratos + IMC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <h2 style="margin-bottom:4px;">Carboidratos + IMC</h2>
+    <p style="margin-bottom:1.2rem;font-size:13px; text-align:center; color:var(--color-text-secondary);">Guia interativo e avaliação</p>
+
+    <div class="nav">
+      <button class="active" onclick="show('intro')">O que são?</button>
+      <button onclick="show('tipos')">Tipos</button>
+      <button onclick="show('funcoes')">Funções</button>
+      <button onclick="show('alimentos')">Alimentos</button>
+      <button onclick="show('imc')">Calc. IMC</button>
+      <button onclick="show('quiz')">Quiz</button>
+    </div>
+
+    <!-- INTRO -->
+    <div id="intro" class="section active">
+      <div class="card">
+        <span class="badge badge-purple">Conceito básico</span>
+        <h3>O que são carboidratos?</h3>
+        <p>Carboidratos (também chamados de glicídios ou sacarídeos) são biomoléculas formadas por carbono (C), hidrogênio (H) e oxigênio (O).</p>
+        <p>São a principal fonte de energia para o organismo humano, fornecendo 4 kcal por grama.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-teal">Fórmula geral</span>
+        <h3>Composição química</h3>
+        <div class="flow">
+          <div class="flow-box">Carbono (C)</div>
+          <span style="color:var(--color-text-secondary);font-size:18px;">+</span>
+          <div class="flow-box">Hidrogênio (H)</div>
+          <span style="color:var(--color-text-secondary);font-size:18px;">+</span>
+          <div class="flow-box">Oxigênio (O)</div>
+          <span style="color:var(--color-text-secondary);font-size:18px;">=</span>
+          <div class="flow-box" style="border-color:#534AB7;background:#EEEDFE;color:#3C3489;font-weight:500;">Cₙ(H₂O)ₙ</div>
+        </div>
+        <p style="font-size:13px; text-align:center;">Exemplo clássico: glicose = C₆H₁₂O₆</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber">Metabolismo</span>
+        <h3>Como o corpo usa os carboidratos?</h3>
+        <div class="flow">
+          <div class="flow-box">Ingestão</div>
+          <span style="color:var(--color-text-secondary);">→</span>
+          <div class="flow-box">Digestão</div>
+          <span style="color:var(--color-text-secondary);">→</span>
+          <div class="flow-box">Glicose no sangue</div>
+          <span style="color:var(--color-text-secondary);">→</span>
+          <div class="flow-box" style="background:#EAF3DE;border-color:#639922;color:#27500A;">Energia (ATP)</div>
+        </div>
+      </div>
+      <button class="ask-btn" onclick="sendPrompt('Explique melhor o que são carboidratos de forma simples para um aluno do ensino médio')">Pedir explicação mais detalhada ↗</button>
+    </div>
+
+    <!-- TIPOS -->
+    <div id="tipos" class="section">
+      <div class="card">
+        <span class="badge badge-purple">Classificação</span>
+        <h3>Tipos de carboidratos</h3>
+        <p>Os carboidratos se classificam pelo número de unidades de açúcar na molécula.</p>
+      </div>
+      <div class="grid3" style="margin-bottom:1rem;">
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-teal">1 unidade</span>
+          <h3>Monossacarídeos</h3>
+          <p>Forma mais simples. Não precisam ser digeridos.</p>
+          <ul><li>Glicose</li><li>Frutose</li><li>Galactose</li></ul>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-amber">2 unidades</span>
+          <h3>Dissacarídeos</h3>
+          <p>União de dois monossacarídeos por ligação glicosídica.</p>
+          <ul><li>Sacarose</li><li>Lactose</li><li>Maltose</li></ul>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-coral">Muitas unidades</span>
+          <h3>Polissacarídeos</h3>
+          <p>Longas cadeias. Reserva energética e estrutural.</p>
+          <ul><li>Amido</li><li>Glicogênio</li><li>Celulose</li></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Simples vs. Complexos</h3>
+        <div class="grid2" style="margin-top:8px;">
+          <div style="padding:16px;background:#fee2e2;border-radius:var(--border-radius-md);border:1px solid #fecaca;">
+            <p style="color:#991b1b;font-weight:600;margin-bottom:4px;">Simples (rápidos)</p>
+            <p style="color:#7f1d1d;font-size:13px;margin:0;">Absorção rápida, pico de glicose. Ex: açúcar, mel, doces, refrigerante.</p>
+          </div>
+          <div style="padding:16px;background:#dcfce7;border-radius:var(--border-radius-md);border:1px solid #bbf7d0;">
+            <p style="color:#166534;font-weight:600;margin-bottom:4px;">Complexos (lentos)</p>
+            <p style="color:#14532d;font-size:13px;margin:0;">Absorção lenta, saciedade longa. Ex: aveia, arroz integral, batata-doce, feijão.</p>
+          </div>
+        </div>
+      </div>
+      <button class="ask-btn" onclick="sendPrompt('Qual a diferença entre glicose, frutose e galactose?')">Comparar monossacarídeos ↗</button>
+    </div>
+
+    <!-- FUNCOES -->
+    <div id="funcoes" class="section">
+      <div class="card"><span class="badge badge-purple">Funções biológicas</span><h3>Para que servem os carboidratos?</h3></div>
+      <div class="grid2" style="margin-bottom:1rem;">
+        <div class="card" style="margin-bottom:0;"><span class="badge badge-amber">Principal função</span><h3>Fonte de energia</h3><p>A glicose é o principal combustível das células. O cérebro consome ~20% da energia do corpo em forma de glicose.</p><p style="font-weight:600; font-size:13px;">1g de carboidrato = 4 kcal</p></div>
+        <div class="card" style="margin-bottom:0;"><span class="badge badge-teal">Reserva</span><h3>Armazenamento</h3><p>Excesso de glicose é armazenado como glicogênio no fígado e músculos. Nas plantas, como amido.</p></div>
+        <div class="card" style="margin-bottom:0;"><span class="badge badge-coral">Protetora</span><h3>Preservação muscular</h3><p>Com carboidratos suficientes, o corpo não precisa degradar proteínas (músculos) para gerar energia.</p></div>
+        <div class="card" style="margin-bottom:0;"><span class="badge badge-blue">Neurológica</span><h3>Humor e Cognição</h3><p>Participam da produção de serotonina (bem-estar). A falta pode gerar irritabilidade e confusão mental.</p></div>
+      </div>
+      <button class="ask-btn" onclick="sendPrompt('Como o glicogênio é formado e usado durante exercícios físicos?')">Entender o glicogênio ↗</button>
+    </div>
+
+    <!-- ALIMENTOS -->
+    <div id="alimentos" class="section">
+      <div class="card"><span class="badge badge-teal">Fontes alimentares</span><h3>Onde encontramos carboidratos?</h3><p>Clique em um grupo para saber mais.</p></div>
+      <div class="grid2" style="margin-bottom:1rem;">
+        <div class="card" style="cursor:pointer;margin-bottom:0;" onclick="showFood('cereais')"><h3>Cereais e grãos</h3><p style="font-size:13px;margin:0;">Arroz, trigo, milho, aveia...</p></div>
+        <div class="card" style="cursor:pointer;margin-bottom:0;" onclick="showFood('tuberculos')"><h3>Tubérculos e raízes</h3><p style="font-size:13px;margin:0;">Batata, mandioca, inhame...</p></div>
+        <div class="card" style="cursor:pointer;margin-bottom:0;" onclick="showFood('frutas')"><h3>Frutas</h3><p style="font-size:13px;margin:0;">Banana, manga, uva, maçã...</p></div>
+        <div class="card" style="cursor:pointer;margin-bottom:0;" onclick="showFood('industrializados')"><h3>Açúcares e industrializados</h3><p style="font-size:13px;margin:0;">Açúcar, mel, pães brancos...</p></div>
+      </div>
+      <div id="food-detail" class="card" style="display:none;border-color:var(--color-primary); background:var(--color-primary-light);">
+        <p id="food-text" style="color:var(--color-primary-hover); font-weight:500; margin-bottom:12px;"></p>
+        <button style="font-size:12px; font-weight:600; padding:6px 14px; border-radius:var(--border-radius-pill); border:1px solid var(--color-primary); background:#fff; color:var(--color-primary); cursor:pointer;" onclick="document.getElementById('food-detail').style.display='none'">Fechar</button>
+      </div>
+      <button class="ask-btn" onclick="sendPrompt('Quais carboidratos são mais saudáveis? Me dê exemplos de cardápio balanceado')">Perguntar sobre alimentação saudável ↗</button>
+    </div>
+
+    <!-- IMC -->
+    <div id="imc" class="section">
+      <div class="card">
+        <span class="badge badge-blue">Calculadora</span>
+        <h3>Índice de Massa Corporal (IMC)</h3>
+        <p>O IMC é uma medida usada pela OMS para avaliar se o peso está adequado para a altura. Fórmula: IMC = peso (kg) ÷ altura² (m).</p>
+      </div>
+      <div class="card">
+        <div class="imc-input-row">
+          <label>Peso</label>
+          <input type="range" id="peso" min="30" max="150" value="70" step="1" oninput="calcIMC()">
+          <span class="val" id="peso-val">70 kg</span>
+        </div>
+        <div class="imc-input-row">
+          <label>Altura</label>
+          <input type="range" id="altura" min="140" max="210" value="170" step="1" oninput="calcIMC()">
+          <span class="val" id="altura-val">1,70 m</span>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="font-size:13px; font-weight:600; color:var(--color-text-secondary); margin-bottom:4px;">Escala de IMC</p>
+          <div class="imc-bar">
+            <div class="imc-bar-seg" style="background:#60a5fa;flex:2.5;"></div>
+            <div class="imc-bar-seg" style="background:#4ade80;flex:2.5;"></div>
+            <div class="imc-bar-seg" style="background:#facc15;flex:5;"></div>
+            <div class="imc-bar-seg" style="background:#fb923c;flex:5;"></div>
+            <div class="imc-bar-seg" style="background:#ef4444;flex:5;"></div>
+          </div>
+          <div class="bar-labels">
+            <span>16</span><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40+</span>
+          </div>
+          <div class="imc-marker-row">
+            <div class="imc-marker" id="imc-marker"></div>
+            <span class="imc-marker-label" id="imc-marker-label"></span>
+          </div>
+        </div>
+
+        <div class="imc-result-box" id="imc-result-box">
+          <div class="imc-num" id="imc-num">—</div>
+          <div class="imc-cat" id="imc-cat"></div>
+          <div class="imc-tip" id="imc-tip"></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-coral">Atenção</span>
+        <h3>Limitações do IMC</h3>
+        <p>O IMC é apenas um ponto de partida. Ele <strong>não diferencia massa muscular de gordura</strong>. Fisiculturistas ou atletas podem ter IMC indicando "obesidade" mesmo sendo extremamente saudáveis.</p>
+      </div>
+      <button class="ask-btn" onclick="sendPrompt('Como a alimentação rica em carboidratos simples afeta o peso e a saúde?')">Entender a relação com o peso ↗</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="section">
+      <div class="card">
+        <span class="badge badge-purple">Quiz</span>
+        <h3>Teste seus conhecimentos</h3>
+        <p>Responda as 10 perguntas abaixo sobre o conteúdo e o material de apoio.</p>
+      </div>
+      <div id="quiz-container"></div>
+      <div id="quiz-result" style="display:none;" class="card">
+        <h3 id="result-title"></h3>
+        <div style="height:12px; border-radius:6px; background:var(--color-bg-secondary); margin:12px 0; overflow:hidden; border:1px solid var(--color-border);">
+          <div id="score-fill" style="height:100%; border-radius:6px; background:var(--color-primary); transition:width 0.5s ease-out;"></div>
+        </div>
+        <p id="result-msg" style="font-weight:500;"></p>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button class="ask-btn" style="margin-top:0;" onclick="resetQuiz()">Tentar novamente</button>
+          <button class="ask-btn" style="margin-top:0; background:var(--color-primary); color:#fff;" onclick="sendPrompt('Quero revisar carboidratos. Pode me dar um resumo completo?')">Revisar conteúdo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
